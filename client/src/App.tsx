@@ -1,38 +1,42 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "./store/store";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import Login from "./pages/Login/Login";
+import Booking from "./pages/Booking/Booking";
+import BookingHistory from "./pages/BookingHistory/BookingHistory";
+import AdminCourts from "./pages/AdminCourts/AdminCourts";
 import type { UserRole } from "./types/user.types";
 import "./App.css";
-
-// Khi các bạn trong nhóm làm xong trang của mình, import vào đây rồi thay <PagePlaceholder /> tương ứng:
-//   import AdminCourts from './pages/AdminCourts/AdminCourts';          (Duy)
-//   import Booking from './pages/Booking/Booking';                      (Kiên)
-//   import BookingHistory from './pages/BookingHistory/BookingHistory'; (Chuẩn)
 
 const ROLE_LABEL: Record<UserRole, string> = {
   admin: "Quản trị viên",
   user: "Người dùng",
 };
 
-// Trang tạm để thử luồng đăng nhập/đăng xuất khi các trang thật chưa có.
-function PagePlaceholder({ title }: { title: string }) {
+// Khung chung có thanh điều hướng chuyển qua lại giữa tất cả các trang
+function MainLayout() {
   const { user, logout } = useAuth();
 
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="app-header__brand">
-          <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 20C4 11 9 5 20 4C20 14 14 20 4 20Z" fill="#8dbf8a" />
-            <path
-              d="M4 20L15 9"
-              stroke="#1f4d3a"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span>Đặt sân</span>
+        <div className="app-header__brand" style={{ display: "flex", gap: "20px", alignItems: "center" }}>
+          <span style={{ fontWeight: "bold", fontSize: "18px" }}>⚽ Đặt Sân Bóng</span>
+          <nav style={{ display: "flex", gap: "14px" }}>
+            <Link to="/booking" style={{ color: "#fff", textDecoration: "none" }}>
+              Đặt sân
+            </Link>
+            <Link to="/history" style={{ color: "#fff", textDecoration: "none" }}>
+              Lịch sử & Doanh thu
+            </Link>
+            {user?.role === "admin" && (
+              <Link to="/admin/courts" style={{ color: "#fff", textDecoration: "none" }}>
+                Quản lý sân
+              </Link>
+            )}
+          </nav>
         </div>
 
         <div className="app-header__user">
@@ -47,13 +51,7 @@ function PagePlaceholder({ title }: { title: string }) {
       </header>
 
       <main className="app-main">
-        <section className="app-card">
-          <h1>{title}</h1>
-          <p>
-            Đăng nhập thành công với tài khoản “{user?.username}”. Trang này
-            đang được các thành viên khác phát triển.
-          </p>
-        </section>
+        <Outlet />
       </main>
     </div>
   );
@@ -61,39 +59,29 @@ function PagePlaceholder({ title }: { title: string }) {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      {/* Nếu Kiên dùng Redux cho giỏ đặt sân, bọc thêm <Provider store={store}> ở đây (ngoài hoặc trong AuthProvider đều được). */}
-      <AuthProvider>
-        <Routes>
-          {/* Trang công khai */}
-          <Route path="/login" element={<Login />} />
+    <Provider store={store}>
+      <BrowserRouter>
+        <AuthProvider>
+          <Routes>
+            <Route path="/login" element={<Login />} />
 
-          {/* Cần đăng nhập (user và admin đều vào được) */}
-          <Route element={<ProtectedRoute />}>
-            <Route
-              path="/booking"
-              element={<PagePlaceholder title="Đặt sân (Kiên)" />}
-            />
-            <Route
-              path="/history"
-              element={<PagePlaceholder title="Lịch sử đặt sân (Chuẩn)" />}
-            />
-          </Route>
+            {/* Các trang dùng chung thanh điều hướng */}
+            <Route element={<ProtectedRoute />}>
+              <Route element={<MainLayout />}>
+                <Route path="/booking" element={<Booking />} />
+                <Route path="/history" element={<BookingHistory />} />
 
-          {/* Chỉ admin */}
-          <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
-            <Route
-              path="/admin/courts"
-              element={<PagePlaceholder title="Quản lý sân (Duy)" />}
-            />
-          </Route>
+                {/* Chỉ admin mới vào được trang quản lý sân */}
+                <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+                  <Route path="/admin/courts" element={<AdminCourts />} />
+                </Route>
+              </Route>
+            </Route>
 
-          {/* Mọi đường dẫn còn lại → /login. Nếu đã đăng nhập, trang Login sẽ tự chuyển đến trang mặc định theo vai trò.
-              LƯU Ý: các đường dẫn mặc định đó (/booking, /admin/courts) bắt buộc phải có route ở trên,
-              nếu không sẽ bị chuyển hướng lặp vô tận. */}
-          <Route path="*" element={<Navigate to="/login" replace />} />
-        </Routes>
-      </AuthProvider>
-    </BrowserRouter>
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </AuthProvider>
+      </BrowserRouter>
+    </Provider>
   );
 }

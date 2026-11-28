@@ -1,60 +1,75 @@
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const userStore = require("../data/users");
+const User = require("../models/User");
 
-const TOKEN_EXPIRES_IN = "1d"; // token sống 1 ngày
+// Hàm tạo token đăng nhập (hết hạn sau 1 ngày)
+const taoToken = (nguoiDung) => {
+  return jwt.sign(
+    { id: nguoiDung._id, role: nguoiDung.role },
+    process.env.JWT_SECRET,
+    { expiresIn: "1d" }
+  );
+};
 
-// Tạo JWT chứa id và vai trò của người dùng.
-const signToken = (user) =>
-  jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, {
-    expiresIn: TOKEN_EXPIRES_IN,
-  });
+// Hàm lấy thông tin an toàn (bỏ qua mật khẩu)
+const layThongTinAnToan = (nguoiDung) => {
+  return {
+    id: nguoiDung._id,
+    username: nguoiDung.username,
+    fullName: nguoiDung.fullName,
+    role: nguoiDung.role,
+  };
+};
 
-// POST /api/auth/login   body: { username, password }
+// 1. Xử lý đăng nhập: POST /api/auth/login
 const login = async (req, res) => {
   try {
     const { username, password } = req.body;
 
-    if (
-      typeof username !== "string" ||
-      typeof password !== "string" ||
-      !username.trim() ||
-      !password
-    ) {
+    if (!username || !password) {
       return res
         .status(400)
         .json({ message: "Vui lòng nhập tên đăng nhập và mật khẩu." });
     }
 
-    const user = await userStore.findByUsername(username.trim().toLowerCase());
-    const isPasswordCorrect = user
-      ? await bcrypt.compare(password, user.password)
-      : false;
+    // Thêm .select("+password") để lấy được mật khẩu đã mã hóa từ MongoDB
+    const nguoiDung = await User.findOne({
+      username: username.trim().toLowerCase(),
+    }).select("+password");
 
-    // Cố ý dùng chung một thông báo cho "sai tên" và "sai mật khẩu"
-    // để người ngoài không dò được tên đăng nhập nào đang tồn tại.
-    if (!isPasswordCorrect) {
+    if (!nguoiDung) {
       return res
         .status(401)
         .json({ message: "Tên đăng nhập hoặc mật khẩu không đúng." });
     }
 
-    res.json({ token: signToken(user), user: userStore.toPublicUser(user) });
+    // So sánh mật khẩu nhập vào với mật khẩu trong MongoDB
+    const dungMatKhau = await bcrypt.compare(password, nguoiDung.password);
+    if (!dungMatKhau) {
+      return res
+        .status(401)
+        .json({ message: "Tên đăng nhập hoặc mật khẩu không đúng." });
+    }
+
+    res.json({
+      token: taoToken(nguoiDung),
+      user: layThongTinAnToan(nguoiDung),
+    });
   } catch (error) {
     console.error("Lỗi đăng nhập:", error);
     res.status(500).json({ message: "Lỗi máy chủ. Vui lòng thử lại sau." });
   }
 };
 
-// GET /api/auth/me   (cần token)
-// Trả về người dùng hiện tại, client dùng để khôi phục phiên khi tải lại trang.
+// 2. Lấy thông tin người dùng đang đăng nhập: GET /api/auth/me
 const getMe = async (req, res) => {
   try {
-    const user = await userStore.findById(req.user.id);
-    if (!user) {
+    const nguoiDung = await User.findById(req.user.id);
+    if (!nguoiDung) {
       return res.status(404).json({ message: "Không tìm thấy người dùng." });
     }
-    res.json({ user: userStore.toPublicUser(user) });
+
+    res.json({ user: layThongTinAnToan(nguoiDung) });
   } catch (error) {
     console.error("Lỗi lấy thông tin người dùng:", error);
     res.status(500).json({ message: "Lỗi máy chủ. Vui lòng thử lại sau." });

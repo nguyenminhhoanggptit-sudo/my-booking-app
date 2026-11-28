@@ -1,325 +1,481 @@
 .booking-container {
-  max-width: 1140px;
+  max-width: 1200px;
   margin: 0 auto;
-  padding: 28px 20px 48px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #0f172a;
-  background-color: #f1f5f9;
-  min-height: 100vh;
+  padding: 24px 20px 56px;
+  color: #1e293b;
 }
 
-/* Khối tiêu đề đầu trang dạng Banner xanh nước biển */
-.booking-header {
-  background: linear-gradient(135deg, #0369a1 0%, #0284c7 65%, #38bdf8 100%);
+/* Banner đầu trang tông xanh dương thể thao nổi bật trên nền xanh sân cỏ */
+.booking-banner {
+  position: relative;
+  background:
+    linear-gradient(125deg, rgba(15, 76, 156, 0.92) 0%, rgba(29, 125, 224, 0.85) 60%, rgba(56, 189, 248, 0.82) 100%),
+    url('/courts/thong-nhat.jpg.jpg') center/cover no-repeat;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  border-radius: 20px;
+  padding: 36px 40px;
   color: #ffffff;
-  padding: 28px 32px;
-  border-radius: 14px;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.18);
+  margin-bottom: 28px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
 }
 
-.booking-header h1 {
-  font-size: 26px;
+.booking-banner::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  top: -50px;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.banner-tag {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.booking-banner h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
   font-weight: 800;
-  color: #ffffff;
-  margin: 0 0 6px 0;
   letter-spacing: -0.3px;
+  text-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
 }
 
-.booking-header p {
-  font-size: 14px;
-  color: #e0f2fe;
+.booking-banner p {
   margin: 0;
+  font-size: 15.5px;
+  color: #e0f2fe;
 }
 
 /* Bố cục 2 cột */
 .booking-layout {
   display: grid;
-  grid-template-columns: 1.8fr 1.1fr;
+  grid-template-columns: 1fr 360px;
   gap: 24px;
   align-items: start;
 }
 
-.booking-left,
-.booking-right {
-  background-color: #ffffff;
-  border: 1px solid #e0f2fe;
-  border-radius: 14px;
-  padding: 24px;
-  box-shadow: 0 4px 20px rgba(2, 132, 199, 0.06);
-}
-
-.booking-right {
-  position: sticky;
-  top: 24px;
-}
-
-/* Bộ lọc chọn sân & ngày */
-.filter-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  padding-bottom: 20px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid #e0f2fe;
-}
-
-.form-field {
+.booking-left {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 24px;
 }
 
-.form-field label {
-  font-size: 13px;
-  font-weight: 700;
-  color: #0369a1;
+/* Khối thẻ trắng sáng tương phản cao trên nền sân vận động */
+.section-card {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
 }
 
-.form-field select,
-.form-field input {
-  padding: 11px 14px;
-  border: 1.5px solid #bae6fd;
-  border-radius: 10px;
-  font-size: 14px;
-  background-color: #f8fafc;
-  color: #0f172a;
-  outline: none;
-  transition: all 0.2s ease;
-}
-
-.form-field select:focus,
-.form-field input:focus {
-  background-color: #ffffff;
-  border-color: #0284c7;
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
-}
-
-/* Tiêu đề & Chú thích khung giờ */
-.slots-header {
+.section-title-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  margin-bottom: 18px;
 }
 
-.slots-header h2 {
-  font-size: 16px;
-  font-weight: 700;
-  color: #0f172a;
+.section-title-row h2,
+.slots-top-bar h2 {
   margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f4c9c;
+}
+
+.section-sub {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 5px 13px;
+  border-radius: 999px;
+}
+
+/* Lưới thẻ 8 sân bóng */
+.courts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.court-card {
+  border: 2px solid #e2e8f0;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #ffffff;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.court-card:hover {
+  border-color: #60a5fa;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(29, 125, 224, 0.16);
+}
+
+.court-card--active {
+  border-color: #1d7de0;
+  background: linear-gradient(180deg, #eff6ff 0%, #ffffff 100%);
+  box-shadow: 0 0 0 3px rgba(29, 125, 224, 0.2), 0 10px 22px rgba(29, 125, 224, 0.15);
+}
+
+.court-card__img-wrap {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.court-card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.court-card:hover .court-card__img-wrap img {
+  transform: scale(1.06);
+}
+
+.court-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.court-selected-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #1d7de0;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 11px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(29, 125, 224, 0.35);
+}
+
+.court-card__body {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.court-card__body h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.court-desc {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.48;
+  flex: 1;
+}
+
+.court-price {
+  padding-top: 10px;
+  border-top: 1px dashed #bfdbfe;
+  color: #1d7de0;
+  font-size: 16.5px;
+}
+
+.court-price span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* Thanh chọn ngày & chú thích */
+.slots-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.selected-court-note {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: #475569;
+}
+
+.selected-court-note strong {
+  color: #1d7de0;
+}
+
+.date-picker-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #eff6ff;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #93c5fd;
+}
+
+.date-picker-box label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #0f4c9c;
+}
+
+.date-picker-box input {
+  border: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1d7de0;
+  outline: none;
+  cursor: pointer;
 }
 
 .legend {
   display: flex;
-  gap: 14px;
-  font-size: 12px;
-  font-weight: 500;
+  gap: 20px;
+  font-size: 13px;
   color: #475569;
-  background-color: #f8fafc;
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid #e2e8f0;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
 }
 
 .legend span {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .dot {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   display: inline-block;
 }
 
 .dot-trong {
-  background-color: #ffffff;
-  border: 1.5px solid #0284c7;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
 }
 
 .dot-chon {
-  background-color: #0284c7;
+  background: #1d7de0;
 }
 
 .dot-ban {
-  background-color: #cbd5e1;
-}
-
-.loading-text {
-  color: #0284c7;
-  font-size: 14px;
-  font-weight: 500;
-  text-align: center;
-  padding: 28px 0;
+  background: #cbd5e1;
 }
 
 /* Giỏ đặt sân bên phải */
-.booking-right h2 {
-  font-size: 18px;
-  font-weight: 700;
-  color: #0369a1;
-  margin: 0 0 16px 0;
-  padding-bottom: 14px;
-  border-bottom: 1px solid #e0f2fe;
+.booking-right {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid #dbeafe;
+  border-radius: 18px;
+  padding: 24px;
+  position: sticky;
+  top: 20px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
 }
 
-.empty-cart {
-  font-size: 14px;
-  color: #64748b;
-  text-align: center;
-  padding: 32px 16px;
-  background-color: #f8fafc;
-  border: 1.5px dashed #bae6fd;
-  border-radius: 10px;
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-header h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #0f4c9c;
+}
+
+.cart-count {
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.empty-cart-box {
+  background: #f8fafc;
+  border: 1.5px dashed #93c5fd;
+  border-radius: 12px;
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.empty-cart-box p {
+  margin: 0 0 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.empty-cart-box span {
+  font-size: 12.5px;
+  color: #64748b;
 }
 
 .cart-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 16px 0;
+  margin: 0 0 16px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  max-height: 310px;
+  overflow-y: auto;
 }
 
 .cart-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 14px;
-  background-color: #f0f9ff;
-  border: 1px solid #bae6fd;
+  gap: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   border-radius: 10px;
-  transition: transform 0.2s ease;
-}
-
-.cart-item:hover {
-  border-color: #7dd3fc;
+  padding: 12px;
 }
 
 .cart-item-info {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+  font-size: 13px;
 }
 
 .cart-item-info strong {
-  font-size: 14px;
   color: #0f172a;
 }
 
 .cart-item-info span {
-  font-size: 12px;
   color: #475569;
 }
 
 .cart-item-price {
+  color: #1d7de0 !important;
   font-weight: 700;
-  color: #0284c7 !important;
-  margin-top: 2px;
 }
 
 .btn-remove {
-  padding: 6px 12px;
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  padding: 5px 10px;
+  border-radius: 6px;
   font-size: 12px;
   font-weight: 600;
-  background-color: #ffffff;
-  border: 1px solid #cbd5e1;
-  color: #64748b;
-  border-radius: 6px;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .btn-remove:hover {
-  border-color: #ef4444;
-  color: #ef4444;
-  background-color: #fef2f2;
+  background: #fef2f2;
 }
 
-/* Tổng tiền & Nút xác nhận */
 .cart-footer {
-  border-top: 1px solid #e0f2fe;
-  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 14px;
 }
 
 .total-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
   font-size: 15px;
-  font-weight: 600;
   color: #334155;
 }
 
 .total-row strong {
-  font-size: 20px;
-  font-weight: 800;
-  color: #0284c7;
+  font-size: 22px;
+  color: #1d7de0;
 }
 
 .alert-box {
-  padding: 11px 14px;
+  padding: 10px 12px;
   border-radius: 8px;
   font-size: 13px;
-  font-weight: 500;
-  margin-bottom: 14px;
-  line-height: 1.4;
+  margin-bottom: 12px;
 }
 
 .alert-success {
-  background-color: #f0f9ff;
-  border: 1px solid #0284c7;
-  color: #0369a1;
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
 }
 
 .alert-error {
-  background-color: #fef2f2;
-  border: 1px solid #fecaca;
-  color: #dc2626;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
 }
 
 .btn-confirm {
   width: 100%;
-  padding: 13px;
-  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  background: linear-gradient(135deg, #1d7de0, #0f4c9c);
   color: #ffffff;
   border: none;
   border-radius: 10px;
-  font-size: 15px;
+  padding: 14px;
+  font-size: 15.5px;
   font-weight: 700;
   cursor: pointer;
+  box-shadow: 0 6px 18px rgba(29, 125, 224, 0.3);
   transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
 }
 
 .btn-confirm:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(29, 125, 224, 0.42);
 }
 
 .btn-confirm:disabled {
-  background: #bae6fd;
+  background: #cbd5e1;
+  color: #64748b;
   box-shadow: none;
   cursor: not-allowed;
 }
 
-@media (max-width: 820px) {
+@media (max-width: 900px) {
   .booking-layout {
     grid-template-columns: 1fr;
   }
-
-  .booking-right {
-    position: static;
-  }
-
-  .filter-group {
+  .courts-grid {
     grid-template-columns: 1fr;
   }
 }
