@@ -58,21 +58,30 @@ export const BookingHistory: React.FC = () => {
   };
 
   return (
-    <div className="trang-lich-su">
-      <div className="khung-lich-su">
-        <h2>Lịch Sử Đặt Sân</h2>
+    <div className="ls-container">
+      <header className="ls-banner">
+        <span className="ls-banner-tag">Hệ thống đặt sân trực tuyến</span>
+        <h1>Lịch Sử Đặt Sân</h1>
+        <p>Xem lại các ca đã đặt, tìm kiếm theo tên sân và lọc theo trạng thái.</p>
+      </header>
+
+      <div className="ls-card">
+        <div className="ls-title-row">
+          <h2>Danh sách đơn đặt</h2>
+          <span className="ls-pill">{phanTrang.tongSoDon} đơn</span>
+        </div>
 
         <SearchFilterBar boLoc={boLoc} khiLoc={xuLyDoiBoLoc} />
 
-        {loi && <div className="hop-loi-ls">{loi}</div>}
+        {loi && <div className="ls-error">{loi}</div>}
 
         {dangTai ? (
-          <p className="chu-phu">Đang tải dữ liệu...</p>
+          <p className="ls-note">Đang tải dữ liệu...</p>
         ) : danhSachDon.length === 0 ? (
-          <p className="chu-phu">Không có đơn đặt sân nào phù hợp.</p>
+          <p className="ls-note">Không có đơn đặt sân nào phù hợp.</p>
         ) : (
-          <div className="boc-bang">
-            <table className="bang-lich-su">
+          <div className="ls-table-wrap">
+            <table className="ls-table">
               <thead>
                 <tr>
                   <th>Ngày</th>
@@ -90,11 +99,11 @@ export const BookingHistory: React.FC = () => {
                       {don.gioBatDau} - {don.gioKetThuc}
                     </td>
                     <td>{don.tenSan}</td>
-                    <td className="o-gia-tien">{don.giaTien.toLocaleString('vi-VN')} đ</td>
+                    <td className="ls-price">{don.giaTien.toLocaleString('vi-VN')} đ</td>
                     <td>
                       <span
-                        className={`huy-hieu ${
-                          don.trangThai === 'da_huy' ? 'huy-hieu-huy' : 'huy-hieu-xac-nhan'
+                        className={`ls-badge ${
+                          don.trangThai === 'da_huy' ? 'ls-badge-cancel' : 'ls-badge-ok'
                         }`}
                       >
                         {don.trangThai === 'da_huy' ? 'Đã hủy' : 'Đã xác nhận'}

@@ -1,33 +1,109 @@
-.trang-lich-su {
-    max-width: 1040px;
-    margin: 32px auto;
-    padding: 0 16px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #0f172a;
+.ls-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 20px 56px;
+    color: #1e293b;
 }
 
-.khung-lich-su {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+
+/* Banner đầu trang cùng tông xanh dương với trang đặt sân */
+
+.ls-banner {
+    position: relative;
+    background: linear-gradient(125deg, rgba(15, 76, 156, 0.92) 0%, rgba(29, 125, 224, 0.85) 60%, rgba(56, 189, 248, 0.82) 100%);
+    border: 1px solid rgba(186, 230, 253, 0.45);
+    border-radius: 20px;
+    padding: 32px 40px;
+    color: #ffffff;
+    margin-bottom: 24px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+}
+
+.ls-banner::after {
+    content: '';
+    position: absolute;
+    right: -50px;
+    top: -50px;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    border: 3px solid rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+}
+
+.ls-banner-tag {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.ls-banner h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    text-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+}
+
+.ls-banner p {
+    margin: 0;
+    font-size: 15px;
+    color: #e0f2fe;
+}
+
+
+/* Thẻ trắng chứa bộ lọc và bảng */
+
+.ls-card {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #dbeafe;
+    border-radius: 18px;
     padding: 24px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
 }
 
-.khung-lich-su h2 {
-    font-size: 18px;
-    font-weight: 600;
-    margin-top: 0;
-    margin-bottom: 16px;
+.ls-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
 }
 
-.chu-phu {
-    color: #6b7280;
+.ls-title-row h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f4c9c;
+}
+
+.ls-pill {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0369a1;
+    background: #e0f2fe;
+    padding: 5px 13px;
+    border-radius: 999px;
+}
+
+.ls-note {
+    color: #64748b;
     font-size: 14px;
+    text-align: center;
+    padding: 28px 16px;
+    background: #f8fafc;
+    border: 1.5px dashed #93c5fd;
+    border-radius: 12px;
 }
 
-.hop-loi-ls {
+.ls-error {
     padding: 10px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
     margin-bottom: 14px;
     font-size: 13px;
     background: #fef2f2;
@@ -35,54 +111,66 @@
     border: 1px solid #fecaca;
 }
 
-.boc-bang {
+.ls-table-wrap {
     overflow-x: auto;
+    border: 1px solid #dbeafe;
+    border-radius: 12px;
 }
 
-.bang-lich-su {
+.ls-table {
     width: 100%;
     border-collapse: collapse;
     font-size: 14px;
 }
 
-.bang-lich-su th {
+.ls-table th {
     text-align: left;
     font-size: 13px;
-    font-weight: 500;
-    color: #475569;
-    padding: 10px 12px;
+    font-weight: 700;
+    color: #0f4c9c;
+    background: #eff6ff;
+    padding: 12px 14px;
+    border-bottom: 1px solid #bfdbfe;
+    white-space: nowrap;
+}
+
+.ls-table td {
+    padding: 13px 14px;
     border-bottom: 1px solid #e2e8f0;
+    color: #1e293b;
+}
+
+.ls-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.ls-table tbody tr:hover {
+    background: #f0f7ff;
+}
+
+.ls-price {
+    color: #1d7de0;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-.bang-lich-su td {
-    padding: 12px;
-    border-bottom: 1px solid #f1f5f9;
-}
-
-.o-gia-tien {
-    color: #16a34a;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.huy-hieu {
+.ls-badge {
     display: inline-block;
-    padding: 3px 10px;
+    padding: 4px 12px;
     border-radius: 999px;
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-.huy-hieu-xac-nhan {
-    background: #f0fdf4;
+.ls-badge-ok {
+    background: #dcfce7;
     color: #166534;
     border: 1px solid #bbf7d0;
 }
 
-.huy-hieu-huy {
-    background: #fef2f2;
+.ls-badge-cancel {
+    background: #fee2e2;
     color: #991b1b;
     border: 1px solid #fecaca;
 }

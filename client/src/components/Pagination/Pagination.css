@@ -8,30 +8,33 @@
 }
 
 .nut-trang {
-    min-width: 36px;
-    padding: 7px 12px;
+    min-width: 38px;
+    padding: 8px 13px;
     background: #ffffff;
-    color: #0f172a;
-    border: 1px solid #e2e8f0;
-    border-radius: 6px;
+    color: #0f4c9c;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 8px;
     font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .nut-trang:hover:not(:disabled):not(.trang-dang-chon) {
-    border-color: #0f172a;
+    background: #eff6ff;
+    border-color: #1d7de0;
 }
 
 .nut-trang:disabled {
     color: #cbd5e1;
+    border-color: #e2e8f0;
     cursor: not-allowed;
 }
 
 .trang-dang-chon {
-    background: #0f172a;
+    background: linear-gradient(135deg, #1d7de0, #0f4c9c);
     color: #ffffff;
-    border-color: #0f172a;
-    font-weight: 600;
+    border-color: #1d7de0;
+    box-shadow: 0 4px 10px rgba(29, 125, 224, 0.3);
 }
 
 .dau-cham {

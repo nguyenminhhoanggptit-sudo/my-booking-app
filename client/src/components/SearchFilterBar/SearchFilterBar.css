@@ -4,6 +4,10 @@
     flex-wrap: wrap;
     align-items: flex-end;
     margin-bottom: 20px;
+    padding: 14px 16px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
 }
 
 .o-loc {
@@ -20,52 +24,54 @@
 
 .o-loc label {
     font-size: 13px;
-    font-weight: 500;
-    color: #475569;
+    font-weight: 600;
+    color: #0f4c9c;
 }
 
 .o-loc select,
 .o-loc input {
     padding: 9px 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border: 1.5px solid #93c5fd;
+    border-radius: 8px;
     background-color: #ffffff;
-    color: #0f172a;
+    color: #1e293b;
     font-size: 14px;
     outline: none;
 }
 
 .o-loc select:focus,
 .o-loc input:focus {
-    border-color: #0f172a;
+    border-color: #1d7de0;
+    box-shadow: 0 0 0 3px rgba(29, 125, 224, 0.18);
 }
 
 .nut-loc {
-    padding: 9px 20px;
-    background-color: #0f172a;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #1d7de0, #0f4c9c);
     color: #ffffff;
     border: none;
-    border-radius: 6px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(29, 125, 224, 0.3);
+}
+
+.nut-loc:hover {
+    filter: brightness(1.08);
+}
+
+.nut-xoa-loc {
+    padding: 10px 16px;
+    background: #ffffff;
+    color: #0f4c9c;
+    border: 1.5px solid #93c5fd;
+    border-radius: 8px;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
 }
 
-.nut-loc:hover {
-    background-color: #1e293b;
-}
-
-.nut-xoa-loc {
-    padding: 9px 16px;
-    background: transparent;
-    color: #475569;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
 .nut-xoa-loc:hover {
-    color: #0f172a;
-    border-color: #0f172a;
+    background: #dbeafe;
 }
