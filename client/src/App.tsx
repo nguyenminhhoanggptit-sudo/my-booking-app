@@ -3,6 +3,7 @@ import { Provider } from "react-redux";
 import { store } from "./store/store";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import Home from "./pages/Home/Home";
 import Login from "./pages/Login/Login";
 import Booking from "./pages/Booking/Booking";
 import BookingHistory from "./pages/BookingHistory/BookingHistory";
@@ -23,8 +24,13 @@ function MainLayout() {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header__brand" style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-          <span style={{ fontWeight: "bold", fontSize: "18px" }}>⚽ Đặt Sân Bóng</span>
-          <nav style={{ display: "flex", gap: "14px" }}>
+          <Link to="/" style={{ color: "#fff", textDecoration: "none", fontWeight: "bold", fontSize: "18px" }}>
+            ⚽ Đặt Sân Bóng
+          </Link>
+          <nav style={{ display: "flex", gap: "16px" }}>
+            <Link to="/" style={{ color: "#fff", textDecoration: "none" }}>
+              Trang chủ
+            </Link>
             <Link to="/booking" style={{ color: "#fff", textDecoration: "none" }}>
               Đặt sân
             </Link>
@@ -68,6 +74,7 @@ export default function App() {
             {/* Các trang dùng chung thanh điều hướng */}
             <Route element={<ProtectedRoute />}>
               <Route element={<MainLayout />}>
+                <Route path="/" element={<Home />} />
                 <Route path="/booking" element={<Booking />} />
                 <Route path="/history" element={<BookingHistory />} />
 
@@ -78,7 +85,7 @@ export default function App() {
               </Route>
             </Route>
 
-            <Route path="*" element={<Navigate to="/login" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </AuthProvider>
       </BrowserRouter>
