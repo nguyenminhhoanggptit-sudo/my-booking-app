@@ -9,7 +9,7 @@
   --green-300: #8dbf8a; /* xanh nhạt */
   --green-200: #b9dab2; /* xanh rất nhạt */
   --green-100: #eaf4e6; /* nền hover, nền nhấn nhẹ */
-  --green-50: #f5faf3; /* nền trang */
+  --green-50: #f5faf3;  /* giữ nguyên biến để không ảnh hưởng component con */
   --white: #ffffff;
   --text: #22332a;
   --text-muted: #5d7266;
@@ -17,7 +17,11 @@
   --danger: #b3382c;
 }
 
+/* Nền tổng toàn trang: Sân vận động đêm phủ lớp xanh ngọc sâu & ánh đèn pha */
+html,
 body {
+  min-height: 100vh;
+  margin: 0;
   font-family:
     "Be Vietnam Pro",
     system-ui,
@@ -25,15 +29,20 @@ body {
     "Segoe UI",
     sans-serif;
   color: var(--text);
-  background: var(--green-50);
+  background:
+    radial-gradient(circle at 18% 0%, rgba(16, 185, 129, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.16) 0%, transparent 42%),
+    linear-gradient(155deg, rgba(2, 44, 34, 0.94) 0%, rgba(6, 78, 59, 0.91) 52%, rgba(3, 37, 36, 0.96) 100%),
+    url('/courts/my-dinh.jpg.jpg') center/cover fixed no-repeat !important;
 }
 
-/* ---------- Khung trang tạm (PagePlaceholder trong App.tsx) ---------- */
+/* ---------- Khung trang chung (.app-shell trong App.tsx) ---------- */
 .app-shell {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100dvh;
+  background: transparent !important;
 }
 
 .app-header {
@@ -43,7 +52,9 @@ body {
   gap: 16px;
   padding: 12px 24px;
   color: var(--white);
-  background: var(--green-900);
+  background: rgba(15, 56, 41, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(110, 231, 183, 0.25);
 }
 
 .app-header__brand {
@@ -93,9 +104,10 @@ body {
 .app-main {
   flex: 1;
   width: 100%;
-  max-width: 960px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 32px 24px;
+  padding: 24px 20px;
+  background: transparent !important;
 }
 
 .app-card {
