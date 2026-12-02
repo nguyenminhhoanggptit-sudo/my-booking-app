@@ -1,287 +1,207 @@
-/* Phông chữ có hỗ trợ tiếng Việt đầy đủ. @import phải nằm đầu file. */
-@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
-
-/* ---------- Bảng màu & nền trang ---------- */
+/* Khung nền toàn màn hình với ảnh sân bóng phủ sắc xanh lá sân cỏ */
 .login-page {
-  --forest: #1f4d3a;
-  --moss-dark: #2f6b43;
-  --moss: #4f8f5a;
-  --fern: #8dbf8a;
-  --sage: #b9dab2;
-  --mist: #eaf4e6;
-  --ink: #22332a;
-  --muted: #5d7266;
-  --line: #c5d6c3;
-  --danger: #b3382c;
-
   position: relative;
+  min-height: 100vh;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
-  min-height: 100dvh;
-  padding: 24px 16px 80px;
+  padding: 24px;
   overflow: hidden;
-  font-family:
-    "Be Vietnam Pro",
-    system-ui,
-    -apple-system,
-    "Segoe UI",
-    sans-serif;
-  color: var(--ink);
-  /* Bầu trời: xanh ngọc nhạt chuyển sang xanh lá nhạt ở gần đồi */
-  background: linear-gradient(
-    180deg,
-    #cfe8e0 0%,
-    #e4f1de 55%,
-    var(--mist) 100%
-  );
+  background:
+    linear-gradient(160deg, rgba(6, 55, 29, 0.74) 0%, rgba(16, 94, 48, 0.78) 55%, rgba(4, 34, 18, 0.88) 100%),
+    url('/courts/my-dinh.jpg.jpg') center/cover no-repeat;
 }
 
-.login-page *,
-.login-page *::before,
-.login-page *::after {
-  box-sizing: border-box;
+/* Ẩn đồi thông SVG & mặt trời cũ để lộ rõ ảnh nền sân bóng */
+.login-sun,
+.login-scenery {
+  display: none;
 }
 
-/* ---------- Trang trí: mặt trời, lá rơi, đồi thông ---------- */
-.login-sun {
-  position: absolute;
-  top: 8%;
-  right: 12%;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: #fbe9a6;
-  box-shadow:
-    0 0 0 18px rgba(251, 233, 166, 0.35),
-    0 0 0 40px rgba(251, 233, 166, 0.18);
-}
-
+/* Hiệu ứng lá xanh rơi nhẹ nhàng */
 .login-leaves {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
 }
 
 .login-leaf {
   position: absolute;
-  top: 0;
-  width: 14px;
-  height: 14px;
-  background: var(--fern);
-  border-radius: 0 100% 0 100%; /* hình chiếc lá */
-  opacity: 0.8;
-  animation-name: login-leaf-fall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  top: -24px;
+  width: 10px;
+  height: 10px;
+  background: rgba(134, 239, 172, 0.45);
+  border-radius: 2px 10px 2px 10px;
+  animation: leaf-fall linear infinite;
 }
 
-.login-leaf:nth-child(even) {
-  background: var(--moss);
-}
-
-@keyframes login-leaf-fall {
+@keyframes leaf-fall {
   0% {
-    transform: translate3d(0, -30px, 0) rotate(0deg);
+    transform: translateY(-20px) rotate(0deg) translateX(0);
+    opacity: 0;
   }
-  50% {
-    transform: translate3d(40px, 50vh, 0) rotate(180deg);
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
   }
   100% {
-    transform: translate3d(-10px, 110vh, 0) rotate(360deg);
+    transform: translateY(105vh) rotate(360deg) translateX(45px);
+    opacity: 0;
   }
 }
 
-.login-scenery {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: 42vh;
-  min-height: 220px;
-  max-height: 360px;
-  pointer-events: none;
-}
-
-.scenery-hill--back {
-  fill: var(--sage);
-}
-.scenery-hill--mid {
-  fill: var(--fern);
-}
-.scenery-hill--front {
-  fill: var(--moss);
-}
-.scenery-pine--far {
-  fill: #6fa874;
-}
-.scenery-pine--near {
-  fill: var(--moss-dark);
-}
-
-/* ---------- Thẻ đăng nhập ---------- */
+/* Thẻ form Đăng nhập nằm chính giữa, nổi bật trên nền xanh lá */
 .login-card {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   width: 100%;
-  max-width: 400px;
-  padding: 32px 28px 28px;
-  background: rgba(255, 255, 255, 0.86);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  max-width: 430px;
+  padding: 38px 36px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
   border-radius: 20px;
-  box-shadow: 0 20px 50px -20px rgba(31, 77, 58, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 24px 60px rgba(2, 28, 14, 0.6);
 }
 
+/* Logo thương hiệu phía trên form */
 .login-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--forest);
+  gap: 10px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  margin-bottom: 18px;
+}
+
+.login-brand span {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #15803d;
+  letter-spacing: 0.01em;
 }
 
 .login-title {
-  margin: 20px 0 6px;
+  margin: 0 0 6px;
   font-size: 1.65rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--forest);
+  font-weight: 800;
+  color: #0f172a;
 }
 
 .login-subtitle {
   margin: 0 0 24px;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.5;
-  color: var(--muted);
+  color: #64748b;
 }
 
-/* ---------- Form ---------- */
+/* Các ô nhập liệu */
 .login-field {
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
 }
 
 .login-field label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #334155;
 }
 
 .login-field input {
   width: 100%;
   padding: 11px 14px;
-  font: inherit;
-  color: var(--ink);
-  background: #fff;
-  border: 1.5px solid var(--line);
+  border: 1.5px solid #cbd5e1;
   border-radius: 10px;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+  font-size: 0.95rem;
+  color: #0f172a;
+  background: #ffffff;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .login-field input:focus {
-  outline: none;
-  border-color: var(--moss);
-  box-shadow: 0 0 0 3px rgba(79, 143, 90, 0.25);
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18);
 }
 
 .login-field input:disabled {
-  background: #f3f6f2;
+  background: #f1f5f9;
   cursor: not-allowed;
 }
 
+/* Khung mật khẩu kèm nút Hiện/Ẩn */
 .login-password {
   position: relative;
+  display: flex;
+  align-items: center;
 }
 
-/* chừa chỗ bên phải cho nút Hiện/Ẩn */
 .login-password input {
-  padding-right: 64px;
+  padding-right: 62px;
 }
 
 .login-password__toggle {
   position: absolute;
-  top: 50%;
-  right: 6px;
-  transform: translateY(-50%);
-  padding: 6px 10px;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--moss-dark);
-  background: none;
+  right: 8px;
+  padding: 5px 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.login-password__toggle:focus-visible {
-  outline: 2px solid var(--moss);
+.login-password__toggle:hover {
+  background: #dcfce7;
+  color: #15803d;
 }
 
+/* Thông báo lỗi */
 .login-error {
   margin: 0 0 16px;
-  padding: 10px 12px;
-  font-size: 0.875rem;
-  line-height: 1.4;
-  color: var(--danger);
-  background: #fdecea;
-  border-radius: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.88rem;
+  font-weight: 500;
 }
 
+/* Nút Đăng nhập chính màu xanh lá sân cỏ */
 .login-submit {
   width: 100%;
-  padding: 12px;
-  font: inherit;
-  font-size: 1rem;
-  font-weight: 600;
-  color: #fff;
-  background: var(--forest);
+  padding: 12px 16px;
+  margin-top: 4px;
   border: none;
   border-radius: 10px;
+  background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.15s;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .login-submit:hover:not(:disabled) {
-  background: #2a6349;
-}
-
-.login-submit:focus-visible {
-  outline: 3px solid rgba(79, 143, 90, 0.5);
-  outline-offset: 2px;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.35);
 }
 
 .login-submit:disabled {
-  opacity: 0.7;
+  opacity: 0.65;
   cursor: not-allowed;
-}
-
-/* ---------- Màn hình nhỏ ---------- */
-@media (max-width: 480px) {
-  .login-card {
-    padding: 24px 20px 22px;
-  }
-
-  .login-sun {
-    top: 5%;
-    right: 8%;
-    width: 64px;
-    height: 64px;
-  }
-}
-
-/* Người dùng tắt hiệu ứng chuyển động trong hệ điều hành → bỏ lá rơi */
-@media (prefers-reduced-motion: reduce) {
-  .login-leaf {
-    animation: none;
-    display: none;
-  }
 }

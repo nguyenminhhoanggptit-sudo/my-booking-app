@@ -2,7 +2,8 @@
     max-width: 1200px;
     margin: 0 auto;
     padding: 24px 20px 56px;
-    color: #1e293b;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 
@@ -125,19 +126,28 @@
 
 .ls-table th {
     text-align: left;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: #0f4c9c;
-    background: #eff6ff;
-    padding: 12px 14px;
-    border-bottom: 1px solid #bfdbfe;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #475569;
+    background: #f1f5f9;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e2e8f0;
     white-space: nowrap;
 }
 
 .ls-table td {
-    padding: 13px 14px;
+    padding: 15px 16px;
     border-bottom: 1px solid #e2e8f0;
-    color: #1e293b;
+    color: #334155;
+    font-weight: 500;
+}
+
+/* Cột tên sân in đậm đen giống trang Quản lý sân */
+.ls-table td:nth-child(3) {
+    color: #0f172a;
+    font-weight: 700;
 }
 
 .ls-table tbody tr:last-child td {
@@ -145,12 +155,12 @@
 }
 
 .ls-table tbody tr:hover {
-    background: #f0f7ff;
+    background: #f8fafc;
 }
 
 .ls-price {
-    color: #1d7de0;
-    font-weight: 700;
+    color: #1d7de0 !important;
+    font-weight: 700 !important;
     white-space: nowrap;
 }
 
@@ -173,4 +183,22 @@
     background: #fee2e2;
     color: #991b1b;
     border: 1px solid #fecaca;
+}
+
+/* Đồng bộ phông chữ khu vực tìm kiếm & lọc */
+.ls-container label {
+    color: #334155 !important;
+    font-weight: 600;
+}
+
+.ls-container input,
+.ls-container select {
+    color: #0f172a !important;
+    font-weight: 500;
+    font-family: inherit;
+}
+
+.ls-container input::placeholder {
+    color: #64748b !important;
+    font-weight: 400;
 }
