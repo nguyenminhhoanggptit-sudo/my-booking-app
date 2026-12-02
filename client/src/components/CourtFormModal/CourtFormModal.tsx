@@ -126,6 +126,28 @@ const CourtFormModal: React.FC<CourtFormModalProps> = ({
               onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
               placeholder="https://..."
             />
+
+            {/* Khung xem trước ảnh trực tiếp */}
+            {formData.imageUrl.trim() && (
+              <div style={{ marginTop: '10px' }}>
+                <img
+                  key={formData.imageUrl}
+                  src={formData.imageUrl}
+                  alt="Xem trước ảnh sân"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).style.display = 'none';
+                  }}
+                  style={{
+                    width: '100%',
+                    maxHeight: '150px',
+                    objectFit: 'cover',
+                    borderRadius: '10px',
+                    border: '1px solid rgba(74, 222, 128, 0.4)',
+                    display: 'block',
+                  }}
+                />
+              </div>
+            )}
           </div>
 
           <div className="form-group full-width">

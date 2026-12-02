@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
@@ -19,6 +20,18 @@ const ROLE_LABEL: Record<UserRole, string> = {
 // Khung chung có thanh điều hướng chuyển qua lại giữa tất cả các trang
 function MainLayout() {
   const { user, logout } = useAuth();
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    return (localStorage.getItem("theme") as "light" | "dark") || "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  };
 
   return (
     <div className="app-shell">
@@ -35,7 +48,7 @@ function MainLayout() {
               Đặt sân
             </Link>
             <Link to="/history" style={{ color: "#fff", textDecoration: "none" }}>
-              Lịch sử & Doanh thu
+              Lịch sử
             </Link>
             {user?.role === "admin" && (
               <Link to="/admin/courts" style={{ color: "#fff", textDecoration: "none" }}>
@@ -50,6 +63,21 @@ function MainLayout() {
           {user && (
             <span className="app-header__role">{ROLE_LABEL[user.role]}</span>
           )}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            style={{
+              background: "rgba(255, 255, 255, 0.18)",
+              color: "#fff",
+              border: "1px solid rgba(255, 255, 255, 0.35)",
+              borderRadius: "6px",
+              padding: "5px 10px",
+              cursor: "pointer",
+              fontWeight: 500,
+            }}
+          >
+            {theme === "light" ? "🌙 Tối" : "☀️ Sáng"}
+          </button>
           <button type="button" className="app-logout" onClick={logout}>
             Đăng xuất
           </button>
