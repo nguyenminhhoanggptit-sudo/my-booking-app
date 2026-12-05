@@ -16,7 +16,6 @@ const layGioDaDat = async (req, res) => {
       status: { $ne: "cancelled" },
     }).select("startTime endTime");
 
-    // Trả về cả 2 tên trường để Frontend đọc kiểu nào cũng được
     const ketQua = danhSach.map((item) => ({
       gioBatDau: item.startTime,
       gioKetThuc: item.endTime,
@@ -30,7 +29,6 @@ const layGioDaDat = async (req, res) => {
   }
 };
 
-// Hàm 2: Lưu đơn đặt sân mới (Có kiểm tra chặn trùng giờ)
 const taoDonDatSan = async (req, res) => {
   try {
     const { danhSachGio } = req.body;
@@ -62,7 +60,6 @@ const taoDonDatSan = async (req, res) => {
       }
     }
 
-    // Chuẩn bị dữ liệu đúng khuôn Booking của nhóm để lưu vào MongoDB
     const duLieuLuu = danhSachGio.map((ca) => ({
       courtId: ca.maSan || ca.courtId,
       userId: maNguoiDung,

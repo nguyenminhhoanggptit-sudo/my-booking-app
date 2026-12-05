@@ -3,7 +3,6 @@ import type { MonTrongGio } from '../types/booking.types';
 
 const API_URL = 'http://localhost:5000/api/bookings';
 
-// Lấy danh sách khung giờ đã đặt của một sân theo ngày
 export const layGioDaDat = async (maSan: string, ngayDat: string) => {
   const phanHoi = await axios.get(`${API_URL}/gio-da-dat`, {
     params: { maSan, ngayDat },
@@ -11,7 +10,6 @@ export const layGioDaDat = async (maSan: string, ngayDat: string) => {
   return phanHoi.data;
 };
 
-// Gửi toàn bộ giỏ hàng lên Backend để chốt đơn đặt sân
 export const guiDonDatSan = async (danhSachGio: MonTrongGio[]) => {
   const token = localStorage.getItem('token');
   const cauHinh = token

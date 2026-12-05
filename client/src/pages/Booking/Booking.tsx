@@ -41,8 +41,6 @@ const Booking: React.FC = () => {
   const [dangTaiLich, setDangTaiLich] = useState<boolean>(false);
   const [dangGuiDon, setDangGuiDon] = useState<boolean>(false);
   const [thongBao, setThongBao] = useState<{ loai: 'thanh_cong' | 'loi'; noiDung: string } | null>(null);
-
-  // 1. Lấy danh sách sân kèm hình ảnh thực tế từ MongoDB Atlas
   useEffect(() => {
     const taiDanhSachSan = async () => {
       try {
@@ -78,8 +76,7 @@ const Booking: React.FC = () => {
 
     taiDanhSachSan();
   }, []);
-
-  // 2. Lấy các khung giờ đã đặt của sân & ngày đang chọn
+  
   useEffect(() => {
     if (!sanDangChon) return;
 
