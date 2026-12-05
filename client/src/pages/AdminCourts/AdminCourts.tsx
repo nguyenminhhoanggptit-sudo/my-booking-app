@@ -74,6 +74,7 @@ const AdminCourts: React.FC = () => {
         <table className="courts-table">
           <thead>
             <tr>
+              <th>Hình ảnh</th>
               <th>Tên sân</th>
               <th>Loại sân</th>
               <th>Giá / giờ</th>
@@ -84,13 +85,30 @@ const AdminCourts: React.FC = () => {
           <tbody>
             {courts.length === 0 ? (
               <tr>
-                <td colSpan={5} style={{ textAlign: 'center' }}>
+                <td colSpan={6} style={{ textAlign: 'center' }}>
                   Chưa có sân bóng nào trong hệ thống.
                 </td>
               </tr>
             ) : (
               courts.map((court) => (
                 <tr key={court._id}>
+                  <td>
+                    <img
+                      src={court.imageUrl || '/courts/my-dinh.jpg.jpg'}
+                      alt={court.name}
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).src = '/courts/my-dinh.jpg.jpg';
+                      }}
+                      style={{
+                        width: '84px',
+                        height: '54px',
+                        objectFit: 'cover',
+                        borderRadius: '8px',
+                        border: '1px solid rgba(74, 222, 128, 0.35)',
+                        display: 'block',
+                      }}
+                    />
+                  </td>
                   <td><strong>{court.name}</strong></td>
                   <td>Sân {court.type}</td>
                   <td>{Number(court.pricePerHour).toLocaleString('vi-VN')} đ</td>
