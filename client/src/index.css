@@ -1,0 +1,302 @@
+/* Phông chữ dùng chung, có hỗ trợ tiếng Việt đầy đủ. @import phải nằm đầu file. */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
+
+/* Reset tối thiểu dùng chung cho cả dự án */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+/* =========================================================
+   DARK MODE: KÍNH MỜ + NỀN SÂN VẬN ĐỘNG MỸ ĐÌNH BAN ĐÊM
+   ========================================================= */
+
+/* 1. Đổi bộ biến màu gốc của nhóm khi bật Dark Mode */
+html[data-theme="dark"] {
+  --green-900: #4ade80;
+  --green-700: #86efac;
+  --green-500: #22c55e;
+  --green-300: #166534;
+  --green-200: #14532d;
+  --green-100: rgba(34, 197, 94, 0.16);
+  --green-50: rgba(15, 38, 28, 0.72);
+  --white: rgba(14, 32, 24, 0.72);
+  --text: #f1f5f9;
+  --text-muted: #cbd5e1;
+  --border: rgba(74, 222, 128, 0.32);
+}
+
+/* 2. Giữ ảnh sân Mỹ Đình (/courts/my-dinh.jpg.jpg) nhưng hạ tối sâu hơn cho ban đêm */
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+    linear-gradient(155deg, rgba(3, 12, 9, 0.90) 0%, rgba(6, 26, 19, 0.88) 52%, rgba(2, 10, 8, 0.94) 100%),
+    url('/courts/my-dinh.jpg.jpg') center/cover fixed no-repeat !important;
+  color: #f1f5f9 !important;
+}
+
+/* 3. Thanh Header kính mờ viền sáng */
+html[data-theme="dark"] .app-header {
+  background: rgba(6, 22, 16, 0.78) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(74, 222, 128, 0.35) !important;
+}
+
+/* 4. Hiệu ứng Kính mờ (Frosted Glass) + Đường viền xanh lá phát sáng cho mọi Card */
+html[data-theme="dark"] .app-card,
+html[data-theme="dark"] .home-section,
+html[data-theme="dark"] .stat-box,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .section-card,
+html[data-theme="dark"] .booking-right,
+html[data-theme="dark"] .empty-cart-box,
+html[data-theme="dark"] table,
+html[data-theme="dark"] [class*="modal"],
+html[data-theme="dark"] [class*="filter"] {
+  background: rgba(12, 28, 21, 0.68) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(74, 222, 128, 0.3) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(134, 239, 172, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+
+/* 5. Thẻ sân bóng con với viền phát sáng khi hover / chọn */
+html[data-theme="dark"] .home-court-card,
+html[data-theme="dark"] .court-card {
+  background: rgba(15, 36, 27, 0.74) !important;
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(74, 222, 128, 0.25) !important;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+html[data-theme="dark"] .home-court-card:hover,
+html[data-theme="dark"] .court-card:hover,
+html[data-theme="dark"] .court-card--active {
+  border-color: #4ade80 !important;
+  background: rgba(20, 48, 36, 0.86) !important;
+  box-shadow: 0 0 22px rgba(74, 222, 128, 0.3), 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 6. Giỏ đặt sân & bộ chọn ngày */
+html[data-theme="dark"] .cart-item,
+html[data-theme="dark"] .date-picker-box {
+  background: rgba(20, 48, 36, 0.76) !important;
+  border: 1px solid rgba(74, 222, 128, 0.38) !important;
+}
+
+/* 7. Màu chữ tiêu đề & nội dung */
+html[data-theme="dark"] .home-section__header h2,
+html[data-theme="dark"] .section-title-row h2,
+html[data-theme="dark"] .slots-top-bar h2,
+html[data-theme="dark"] .cart-header h2,
+html[data-theme="dark"] .stat-box strong,
+html[data-theme="dark"] .home-court-price strong,
+html[data-theme="dark"] .court-price,
+html[data-theme="dark"] .total-row strong,
+html[data-theme="dark"] .cart-item-price,
+html[data-theme="dark"] .selected-court-note strong {
+  color: #4ade80 !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] .home-court-card__body h3,
+html[data-theme="dark"] .step-card h3,
+html[data-theme="dark"] .court-card__body h3,
+html[data-theme="dark"] .cart-item-info strong,
+html[data-theme="dark"] .empty-cart-box p {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] span,
+html[data-theme="dark"] label,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .home-court-card__body p,
+html[data-theme="dark"] .step-card p,
+html[data-theme="dark"] .court-desc,
+html[data-theme="dark"] .selected-court-note,
+html[data-theme="dark"] .cart-item-info span {
+  color: #cbd5e1 !important;
+}
+
+/* 8. Nút bấm & thẻ tag */
+html[data-theme="dark"] .btn-book-mini,
+html[data-theme="dark"] .btn-confirm,
+html[data-theme="dark"] .step-number,
+html[data-theme="dark"] .court-selected-tag {
+  background: linear-gradient(135deg, #22c55e, #15803d) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(134, 239, 172, 0.45) !important;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35) !important;
+}
+
+html[data-theme="dark"] .app-logout {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(74, 222, 128, 0.4) !important;
+}
+
+html[data-theme="dark"] .app-header__role {
+  background: rgba(34, 197, 94, 0.25) !important;
+  color: #86efac !important;
+}
+
+/* 9. Bảng & ô nhập liệu */
+html[data-theme="dark"] th {
+  background: rgba(8, 26, 18, 0.9) !important;
+  color: #4ade80 !important;
+  border-bottom: 1px solid rgba(74, 222, 128, 0.3) !important;
+}
+
+html[data-theme="dark"] td {
+  border-bottom: 1px solid rgba(74, 222, 128, 0.15) !important;
+}
+
+html[data-theme="dark"] tr:hover td {
+  background: rgba(34, 197, 94, 0.1) !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: rgba(6, 18, 13, 0.82) !important;
+  color: #f1f5f9 !important;
+  border: 1px solid rgba(74, 222, 128, 0.35) !important;
+}
+/* =========================================================
+   BỔ SUNG KÍNH MỜ TỐI CHO TRANG LỊCH SỬ & QUẢN LÝ SÂN
+   ========================================================= */
+
+/* 1. Khung trắng bao ngoài của trang Lịch sử (BookingHistory) & Quản lý sân (AdminCourts) */
+html[data-theme="dark"] .app-main > div,
+html[data-theme="dark"] [class*="history"],
+html[data-theme="dark"] [class*="admin"],
+html[data-theme="dark"] [class*="courts"],
+html[data-theme="dark"] [class*="pagination"] {
+  background: rgba(12, 28, 21, 0.72) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(74, 222, 128, 0.32) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(134, 239, 172, 0.16) !important;
+  color: #f1f5f9 !important;
+}
+
+/* Đảm bảo các khung con bên trong (thanh filter, phân trang) không bị chồng 2 lớp viền dày */
+html[data-theme="dark"] [class*="history"] [class*="filter"],
+html[data-theme="dark"] [class*="history"] [class*="pagination"],
+html[data-theme="dark"] [class*="admin"] [class*="filter"],
+html[data-theme="dark"] [class*="admin"] [class*="pagination"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* 2. Tiêu đề "Lịch Sử Đặt Sân" & các nhãn lọc */
+html[data-theme="dark"] .app-main > div h1,
+html[data-theme="dark"] .app-main > div h2 {
+  color: #4ade80 !important;
+}
+
+html[data-theme="dark"] .app-main > div label {
+  color: #cbd5e1 !important;
+}
+
+/* 3. Nút "Lọc", "Xóa lọc" và các nút phân trang (« Trước, 1, 2, Sau ») */
+html[data-theme="dark"] .app-main button:not(.btn-book-mini):not(.btn-confirm):not(.app-logout) {
+  background: rgba(18, 42, 31, 0.85) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(74, 222, 128, 0.35) !important;
+}
+
+html[data-theme="dark"] .app-main button[class*="active"],
+html[data-theme="dark"] .app-main button[aria-current="page"] {
+  background: linear-gradient(135deg, #22c55e, #15803d) !important;
+  color: #ffffff !important;
+  border-color: #4ade80 !important;
+}
+
+/* 4. Badge "Đã xác nhận" trong cột Trạng thái (tránh bị nền trắng chữ trắng) */
+html[data-theme="dark"] td span {
+  background: rgba(34, 197, 94, 0.22) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(74, 222, 128, 0.4) !important;
+}
+/* =========================================================
+   TÁCH LỚP TƯƠNG PHẢN: NỀN SÂN XANH RỪNG SÂU - KHUNG XÁM THAN ĐÁ
+   ========================================================= */
+
+/* 1. Khung bao ngoài cùng & Card chính: Tông xám than đá (#1a2422) tách biệt hẳn với nền sân */
+html[data-theme="dark"] main.app-main > *,
+html[data-theme="dark"] main.app-main > div > div:first-child,
+html[data-theme="dark"] .home-section,
+html[data-theme="dark"] .section-card,
+html[data-theme="dark"] .booking-right {
+  background: rgba(24, 33, 31, 0.86) !important;
+  background-color: rgba(24, 33, 31, 0.86) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(74, 222, 128, 0.35) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 2. Các thẻ con bên trong (Thẻ sân bóng, ô thống kê, thẻ bước): Sáng hơn thêm 1 bậc (#222e2b) */
+html[data-theme="dark"] .home-court-card,
+html[data-theme="dark"] .court-card,
+html[data-theme="dark"] .stat-box,
+html[data-theme="dark"] .step-card,
+html[data-theme="dark"] .empty-cart-box {
+  background: rgba(33, 44, 41, 0.9) !important;
+  border: 1px solid rgba(148, 163, 184, 0.22) !important;
+}
+
+html[data-theme="dark"] .home-court-card:hover,
+html[data-theme="dark"] .court-card:hover,
+html[data-theme="dark"] .court-card--active {
+  background: rgba(38, 54, 49, 0.96) !important;
+  border-color: #4ade80 !important;
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.25) !important;
+}
+
+/* 3. Bảng dữ liệu: Tiêu đề bảng đậm, các hàng xen kẽ nhẹ để dễ dò ngang */
+html[data-theme="dark"] th {
+  background: #131b19 !important;
+  color: #4ade80 !important;
+  border-bottom: 1.5px solid rgba(74, 222, 128, 0.35) !important;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(odd) td {
+  background: rgba(29, 39, 37, 0.85) !important;
+}
+
+html[data-theme="dark"] tbody tr:nth-child(even) td {
+  background: rgba(35, 47, 44, 0.85) !important;
+}
+
+html[data-theme="dark"] tbody tr:hover td {
+  background: rgba(34, 197, 94, 0.16) !important;
+}
+
+/* 4. Ô nhập liệu & Select: Nền tối sâu (#121817) tạo cảm giác lõm xuống */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: #121817 !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+}
+
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus {
+  border-color: #4ade80 !important;
+  outline: none !important;
+}
