@@ -35,11 +35,11 @@ Nhanh Git phu trach: feature/booking-flow
 Vai tro:Trang chu, luong dat san, gio dat san va ket noi co so du lieu MongoDB Atlas
 Nhiem vu cu the:
 
-- Xây dựng giao diện trang chủ giới thiệu hệ thống đặt sân, hiển thị danh sách sân bóng nổi bật kèm hình ảnh thực tế, giá thuê, loại sân và điều hướng nhanh sang trang đặt lịch.
+- Xây dựng giao diện trang chủ giới thiệu hệ thống đặt sân, hiển thị danh sách sân bóng nổi bật kèm hình ảnh thực tế, giá thuê, loại sân và điều hướng nhanh sang trang đặt lịch(Home.tsx, Home.css)
 - Thiet ke cau truc du lieu don dat san Booking (models/Booking.js) lien ket khoa ngoai toi bang User va bang Court.
 - Xay dung API lay danh sach khung gio da co nguoi dat theo tung san va tung ngay, dong thoi xu ly API tao don dat san moi kem co che kiem tra chong dat trung gio o tang Backend (bookingController.js, bookingRoutes.js).
-- Xay dung giao dien trang Dat lich san bong (Booking.tsx, Booking.css) tich hop hinh anh thuc te 8 san bong Viet Nam va component luoi chon khung gio (TimeSlotGrid.tsx) tu dong khoa cac o gio da bi dat.
-- Quan ly trang thai gio dat san nhieu khung gio bang Redux Toolkit (cartSlice.ts) giup nguoi dung them ca da, xoa ca da va tu dong tinh tong tien thanh toan.
+- Xay dung giao dien trang Dat lich san bong (Booking.tsx, Booking.css) tich hop hinh anh thuc te 8 san bong Viet Nam va component luoi chon khung gio (TimeSlotPicker.tsx, TimeSlotpicker.css) tu dong khoa cac o gio da bi dat.
+- Quan ly trang thai gio dat san nhieu khung gio bang Redux Toolkit (BookingSlice.ts) giup nguoi dung them ca da, xoa ca da va tu dong tinh tong tien thanh toan.
 - Cau hinh ket noi co so du lieu dam may MongoDB Atlas (server.js, .env) va viet script khoi tao du lieu mau dong bo cho toan bo du an (seedAll.js).
 
 4. Chuan
