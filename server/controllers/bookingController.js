@@ -1,6 +1,6 @@
 const Booking = require("../models/Booking");
 
-// Hàm 1: Lấy danh sách các giờ đã bị đặt của 1 sân trong ngày
+
 const layGioDaDat = async (req, res) => {
   try {
     const maSan = req.query.maSan || req.query.courtId;
@@ -38,7 +38,6 @@ const taoDonDatSan = async (req, res) => {
       return res.status(400).json({ message: "Giỏ đặt sân đang trống!" });
     }
 
-    // Kiểm tra trùng giờ từng ca khách chọn
     for (const ca of danhSachGio) {
       const maSan = ca.maSan || ca.courtId;
       const ngayDat = ca.ngayDat || ca.date;

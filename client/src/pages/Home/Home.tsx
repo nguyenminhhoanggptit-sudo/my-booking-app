@@ -8,6 +8,8 @@ interface Court {
   type: string;
   pricePerHour: number;
   image?: string;
+  imageUrl?: string;
+  img?: string;
   description?: string;
 }
 
@@ -21,16 +23,30 @@ const Home: React.FC = () => {
       try {
         const res = await fetch('http://localhost:5000/api/courts');
         const data = await res.json();
-        if (Array.isArray(data)) {
-          setTotalCourts(data.length);
-          setFeaturedCourts(data.slice(0, 4));
-        }
+        const list = Array.isArray(data) ? data : (data.courts || data.data || []);
+        setTotalCourts(list.length);
+        setFeaturedCourts(list.slice(0, 4));
       } catch (err) {
         console.error('Lỗi tải danh sách sân trang chủ:', err);
       }
     };
     fetchCourts();
   }, []);
+
+  const layDuongDanAnh = (court: Court) => {
+    const raw = court.image || court.imageUrl || court.img;
+    if (raw) return raw;
+
+    const ten = court.name.toLowerCase();
+    if (ten.includes('hàng đẫy')) return '/courts/hang-day.jpg';
+    if (ten.includes('thống nhất')) return '/courts/thong-nhat.jpg';
+    if (ten.includes('lạch tray')) return '/courts/lach-tray.jpg';
+    if (ten.includes('hòa xuân')) return '/courts/hoa-xuan.jpg';
+    if (ten.includes('thiên trường')) return '/courts/thien-truong.jpg';
+    if (ten.includes('cẩm phả')) return '/courts/cam-pha.jpg';
+    if (ten.includes('cần thơ')) return '/courts/can-tho.jpg';
+    return '/courts/my-dinh.jpg.jpg';
+  };
 
   return (
     <div className="home-container">
@@ -98,7 +114,19 @@ const Home: React.FC = () => {
           {featuredCourts.map((court) => (
             <div key={court._id} className="home-court-card">
               <div className="home-court-card__img">
-                <img src={court.image || '/courts/my-dinh.jpg.jpg'} alt={court.name} />
+                <img
+                  src={layDuongDanAnh(court)}
+                  alt={court.name}
+                  onError={(e) => {
+                    const img = e.currentTarget;
+                    if (!img.dataset.triedDoubleExt && img.src.endsWith('.jpg')) {
+                      img.dataset.triedDoubleExt = 'true';
+                      img.src = img.src + '.jpg';
+                    } else if (!img.src.includes('my-dinh.jpg.jpg')) {
+                      img.src = '/courts/my-dinh.jpg.jpg';
+                    }
+                  }}
+                />
                 <span className="home-court-type">Sân {court.type} người</span>
               </div>
               <div className="home-court-card__body">
@@ -106,7 +134,7 @@ const Home: React.FC = () => {
                 <p>{court.description}</p>
                 <div className="home-court-card__footer">
                   <span className="home-court-price">
-                    <strong>{court.pricePerHour.toLocaleString('vi-VN')} đ</strong> / giờ
+                    <strong>{Number(court.pricePerHour || 0).toLocaleString('vi-VN')} đ</strong> / giờ
                   </span>
                   <button
                     type="button"

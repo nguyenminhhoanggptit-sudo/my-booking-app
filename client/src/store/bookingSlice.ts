@@ -20,11 +20,11 @@ const bookingSlice = createSlice({
         state.gioHang.push(action.payload);
       }
     },
-    // Xóa 1 khung giờ khỏi giỏ
+
     xoaKhoiGio: (state, action: PayloadAction<string>) => {
       state.gioHang = state.gioHang.filter((mon) => mon.id !== action.payload);
     },
-    // Xóa sạch giỏ sau khi đặt thành công
+
     xoaSachGio: (state) => {
       state.gioHang = [];
     },
