@@ -40,6 +40,7 @@ Nhiem vu cu the:
 - Xay dung API lay danh sach khung gio da co nguoi dat theo tung san va tung ngay, dong thoi xu ly API tao don dat san moi kem co che kiem tra chong dat trung gio o tang Backend (bookingController.js, bookingRoutes.js).
 - Xay dung giao dien trang Dat lich san bong (Booking.tsx, Booking.css) tich hop hinh anh thuc te 8 san bong Viet Nam va component luoi chon khung gio (TimeSlotPicker.tsx, TimeSlotpicker.css) tu dong khoa cac o gio da bi dat.
 - Quan ly trang thai gio dat san nhieu khung gio bang Redux Toolkit (BookingSlice.ts) giup nguoi dung them ca da, xoa ca da va tu dong tinh tong tien thanh toan.
+-  Viet dich vu goi API dat san qua Axios (bookingService.ts) de lay danh sach gio da dat va gui don dat san kem ma xac thuc JWT Bearer token len may chu.
 - Cau hinh ket noi co so du lieu dam may MongoDB Atlas (server.js, .env) va viet script khoi tao du lieu mau dong bo cho toan bo du an (seedAll.js).
 
 4. Chuan
