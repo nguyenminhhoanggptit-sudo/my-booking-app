@@ -21,7 +21,7 @@ Nhiem vu cu the:
 - Cai dat middleware xac thuc token JWT va kiem tra quyen truy cap giua tai khoan Khach hang (user) va Quan tri vien (admin).
 - Quan ly viec gop ma nguon tu cac nhanh thanh vien vao nhanh chinh main.
 
-2. Duy
+2. Duy(Ma-SV:B25DCCC054
 Nhanh Git phu trach: feature/duy-courts
 Vai tro: Quan ly danh sach san bong (CRUD)
 Nhiem vu cu the:
@@ -43,7 +43,7 @@ Nhiem vu cu the:
 -  Viet dich vu goi API dat san qua Axios (bookingService.ts) de lay danh sach gio da dat va gui don dat san kem ma xac thuc JWT Bearer token len may chu.
 - Cau hinh ket noi co so du lieu dam may MongoDB Atlas (server.js, .env) va viet script khoi tao du lieu mau dong bo cho toan bo du an (seedAll.js).
 
-4. Chuan
+4. Chuan(Ma SV: B25DCCC042)
 Nhanh Git phu trach: feature/history-search
 Vai tro: Lich su dat san va thong ke doanh thu
 Nhiem vu cu the:
