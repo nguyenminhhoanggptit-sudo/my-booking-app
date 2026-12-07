@@ -175,8 +175,7 @@ export default function Login() {
   );
 }
 
-// Phong cảnh đồi thông ở cuối trang, vẽ bằng SVG nên không cần file ảnh.
-// Thứ tự vẽ: đồi xa → thông xa → đồi giữa → thông gần → đồi trước (che gốc cây).
+// Thứ tự vẽ: đồi xa → thông xa → đồi giữa → thông gần → đồi trước (che gốc cây).(SVG)
 function Scenery() {
   return (
     <svg

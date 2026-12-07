@@ -15,7 +15,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, "Vui lòng nhập mật khẩu."],
       minlength: [6, "Mật khẩu phải có ít nhất 6 ký tự."],
-      select: false, // mặc định KHÔNG trả mật khẩu khi truy vấn; cần thì dùng .select('+password')
+      select: false, // mặc định KHÔNG trả mật khẩu khi truy vấn; nếu cần thì dùng .select('+password')
     },
     fullName: {
       type: String,
@@ -29,8 +29,7 @@ const userSchema = new mongoose.Schema(
     },
   },
   {
-    // Khi chuyển sang JSON (res.json): đổi _id thành id (chuỗi), bỏ __v và password.
-    // Nhờ vậy dữ liệu trả về khớp với interface User ở frontend.
+    // Khi chuyển sang JSON (res.json): đổi _id thành id (chuỗi), bỏ __v và password -> khớp với interface User ở frontend
     toJSON: {
       transform: (_doc, ret) => {
         ret.id = ret._id.toString();

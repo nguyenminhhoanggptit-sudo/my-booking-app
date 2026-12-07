@@ -1,6 +1,6 @@
 const User = require("../models/User");
 
-// GET /api/users   (chỉ admin) → danh sách người dùng, không kèm mật khẩu
+// GET /api/users  (ko lay mk)
 const getUsers = async (req, res) => {
   try {
     const users = await User.find().sort({ _id: 1 });
@@ -11,8 +11,8 @@ const getUsers = async (req, res) => {
   }
 };
 
-// POST /api/users   body: { username, password, fullName }  → tạo tài khoản mới
-// Vai trò luôn là "user"; không cho client tự chọn để tránh tự cấp quyền admin.
+// POST /api/users → tạo tài khoản mới
+// Vai trò luôn là "user";
 const registerUser = async (req, res) => {
   try {
     const { username, password, fullName } = req.body;
@@ -22,11 +22,9 @@ const registerUser = async (req, res) => {
       typeof password !== "string" ||
       typeof fullName !== "string"
     ) {
-      return res
-        .status(400)
-        .json({
-          message: "Vui lòng nhập đầy đủ họ tên, tên đăng nhập và mật khẩu.",
-        });
+      return res.status(400).json({
+        message: "Vui lòng nhập đầy đủ họ tên, tên đăng nhập và mật khẩu.",
+      });
     }
 
     const cleanUsername = username.trim().toLowerCase();
@@ -56,7 +54,7 @@ const registerUser = async (req, res) => {
 
     res.status(201).json({ user: newUser });
   } catch (error) {
-    // Mã 11000 = vi phạm unique index (trùng tên đăng nhập)
+    // 11000 - mã trùng tên dang nhap
     if (error.code === 11000) {
       return res.status(409).json({ message: "Tên đăng nhập đã tồn tại." });
     }

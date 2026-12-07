@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { BrowserRouter, Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+} from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "./store/store";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
@@ -36,22 +43,42 @@ function MainLayout() {
   return (
     <div className="app-shell">
       <header className="app-header">
-        <div className="app-header__brand" style={{ display: "flex", gap: "20px", alignItems: "center" }}>
-          <Link to="/" style={{ color: "#fff", textDecoration: "none", fontWeight: "bold", fontSize: "18px" }}>
+        <div
+          className="app-header__brand"
+          style={{ display: "flex", gap: "20px", alignItems: "center" }}
+        >
+          <Link
+            to="/"
+            style={{
+              color: "#fff",
+              textDecoration: "none",
+              fontWeight: "bold",
+              fontSize: "18px",
+            }}
+          >
             ⚽ Đặt Sân Bóng
           </Link>
           <nav style={{ display: "flex", gap: "16px" }}>
             <Link to="/" style={{ color: "#fff", textDecoration: "none" }}>
               Trang chủ
             </Link>
-            <Link to="/booking" style={{ color: "#fff", textDecoration: "none" }}>
+            <Link
+              to="/booking"
+              style={{ color: "#fff", textDecoration: "none" }}
+            >
               Đặt sân
             </Link>
-            <Link to="/history" style={{ color: "#fff", textDecoration: "none" }}>
+            <Link
+              to="/history"
+              style={{ color: "#fff", textDecoration: "none" }}
+            >
               Lịch sử
             </Link>
             {user?.role === "admin" && (
-              <Link to="/admin/courts" style={{ color: "#fff", textDecoration: "none" }}>
+              <Link
+                to="/admin/courts"
+                style={{ color: "#fff", textDecoration: "none" }}
+              >
                 Quản lý sân
               </Link>
             )}
@@ -98,8 +125,6 @@ export default function App() {
         <AuthProvider>
           <Routes>
             <Route path="/login" element={<Login />} />
-
-            {/* Các trang dùng chung thanh điều hướng */}
             <Route element={<ProtectedRoute />}>
               <Route element={<MainLayout />}>
                 <Route path="/" element={<Home />} />

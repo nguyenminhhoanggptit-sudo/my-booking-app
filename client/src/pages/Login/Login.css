@@ -1,4 +1,4 @@
-/* Phông chữ có hỗ trợ tiếng Việt đầy đủ. @import phải nằm đầu file. */
+
 @import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap");
 
 /* ---------- Bảng màu & nền trang ---------- */
@@ -29,7 +29,7 @@
     "Segoe UI",
     sans-serif;
   color: var(--ink);
-  /* Bầu trời: xanh ngọc nhạt chuyển sang xanh lá nhạt ở gần đồi */
+  /* Bầu trời: từ xanh nhạt đến màu sương mù */
   background: linear-gradient(
     180deg,
     #cfe8e0 0%,
@@ -44,7 +44,7 @@
   box-sizing: border-box;
 }
 
-/* ---------- Trang trí: mặt trời, lá rơi, đồi thông ---------- */
+/* decor */
 .login-sun {
   position: absolute;
   top: 8%;
@@ -121,7 +121,7 @@
   fill: var(--moss-dark);
 }
 
-/* ---------- Thẻ đăng nhập ---------- */
+/* Thẻ đăng nhập */
 .login-card {
   position: relative;
   z-index: 1;
@@ -161,7 +161,7 @@
   color: var(--muted);
 }
 
-/* ---------- Form ---------- */
+/* Form */
 .login-field {
   margin-bottom: 16px;
 }
@@ -201,7 +201,7 @@
   position: relative;
 }
 
-/* chừa chỗ bên phải cho nút Hiện/Ẩn */
+/* nút Hiện/Ẩn */
 .login-password input {
   padding-right: 64px;
 }

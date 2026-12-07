@@ -1,93 +1,86 @@
-const mongoose = require('mongoose');
-
-// Tạo khuôn dữ liệu đơn đặt sân trong MongoDB
-const khuonDatSan = new mongoose.Schema(
-  {
-    maNguoiDung: { type: String, required: true },
-    maSan: { type: String, required: true },
-    tenSan: { type: String, required: true },
-    ngayDat: { type: String, required: true },     // Ví dụ: "2026-11-20"
-    gioBatDau: { type: String, required: true },   // Ví dụ: "17:00"
-    gioKetThuc: { type: String, required: true },  // Ví dụ: "18:30"
-    giaTien: { type: Number, required: true },
-    trangThai: {
-      type: String,
-      default: 'da_xac_nhan', // da_xac_nhan | da_huy
-    },
-  },
-  { timestamps: true }
-);
-
-const DonDatSan = mongoose.models.Booking || mongoose.model('Booking', khuonDatSan);
+const Booking = require("../models/Booking");
 
 // Hàm 1: Lấy danh sách các giờ đã bị đặt của 1 sân trong ngày
 const layGioDaDat = async (req, res) => {
   try {
-    const { maSan, ngayDat } = req.query;
+    const maSan = req.query.maSan || req.query.courtId;
+    const ngayDat = req.query.ngayDat || req.query.date;
 
     if (!maSan || !ngayDat) {
-      return res.status(400).json({ thongBao: 'Thiếu mã sân hoặc ngày đặt!' });
+      return res.status(400).json({ message: "Thiếu mã sân hoặc ngày đặt!" });
     }
 
-    // Tìm các đơn chưa bị hủy
-    const danhSach = await DonDatSan.find({
-      maSan: maSan,
-      ngayDat: ngayDat,
-      trangThai: { $ne: 'da_huy' },
-    }).select('gioBatDau gioKetThuc');
+    const danhSach = await Booking.find({
+      courtId: maSan,
+      date: ngayDat,
+      status: { $ne: "cancelled" },
+    }).select("startTime endTime");
 
-    res.status(200).json(danhSach);
+    // Trả về cả 2 tên trường để Frontend đọc kiểu nào cũng được
+    const ketQua = danhSach.map((item) => ({
+      gioBatDau: item.startTime,
+      gioKetThuc: item.endTime,
+      startTime: item.startTime,
+      endTime: item.endTime,
+    }));
+
+    res.status(200).json(ketQua);
   } catch (loi) {
-    res.status(500).json({ thongBao: 'Lỗi máy chủ!', chiTiet: loi.message });
+    res.status(500).json({ message: "Lỗi máy chủ!", chiTiet: loi.message });
   }
 };
 
 // Hàm 2: Lưu đơn đặt sân mới (Có kiểm tra chặn trùng giờ)
 const taoDonDatSan = async (req, res) => {
   try {
-    const { danhSachGio } = req.body; // Mảng các ca khách chọn từ giỏ hàng
-    const maNguoiDung = req.user?.id || 'khach_hang_1';
+    const { danhSachGio } = req.body;
+    const maNguoiDung = req.user?.id;
 
     if (!danhSachGio || danhSachGio.length === 0) {
-      return res.status(400).json({ thongBao: 'Giỏ đặt sân đang trống!' });
+      return res.status(400).json({ message: "Giỏ đặt sân đang trống!" });
     }
 
-    // Kiểm tra từng ca trong giỏ xem có bị ai đặt trùng chưa
+    // Kiểm tra trùng giờ từng ca khách chọn
     for (const ca of danhSachGio) {
-      const biTrung = await DonDatSan.findOne({
-        maSan: ca.maSan,
-        ngayDat: ca.ngayDat,
-        trangThai: { $ne: 'da_huy' },
-        // Kiểm tra 2 khung giờ đè lên nhau
-        gioBatDau: { $lt: ca.gioKetThuc },
-        gioKetThuc: { $gt: ca.gioBatDau },
+      const maSan = ca.maSan || ca.courtId;
+      const ngayDat = ca.ngayDat || ca.date;
+      const gioBatDau = ca.gioBatDau || ca.startTime;
+      const gioKetThuc = ca.gioKetThuc || ca.endTime;
+
+      const biTrung = await Booking.findOne({
+        courtId: maSan,
+        date: ngayDat,
+        status: { $ne: "cancelled" },
+        startTime: { $lt: gioKetThuc },
+        endTime: { $gt: gioBatDau },
       });
 
       if (biTrung) {
         return res.status(409).json({
-          thongBao: `Sân "${ca.tenSan}" ngày ${ca.ngayDat} khung giờ ${ca.gioBatDau} - ${ca.gioKetThuc} đã có người đặt!`,
+          message: `Khung giờ ${gioBatDau} - ${gioKetThuc} ngày ${ngayDat} đã có người đặt!`,
         });
       }
     }
 
-    // Không trùng thì chuẩn bị dữ liệu và lưu tất cả vào MongoDB
+    // Chuẩn bị dữ liệu đúng khuôn Booking của nhóm để lưu vào MongoDB
     const duLieuLuu = danhSachGio.map((ca) => ({
-      maNguoiDung: maNguoiDung,
-      maSan: ca.maSan,
-      tenSan: ca.tenSan,
-      ngayDat: ca.ngayDat,
-      gioBatDau: ca.gioBatDau,
-      gioKetThuc: ca.gioKetThuc,
-      giaTien: ca.giaTien,
+      courtId: ca.maSan || ca.courtId,
+      userId: maNguoiDung,
+      date: ca.ngayDat || ca.date,
+      startTime: ca.gioBatDau || ca.startTime,
+      endTime: ca.gioKetThuc || ca.endTime,
+      totalPrice: ca.giaTien || ca.totalPrice,
+      status: "confirmed",
     }));
 
-    const ketQua = await DonDatSan.insertMany(duLieuLuu);
+    const ketQua = await Booking.insertMany(duLieuLuu);
     res.status(201).json({
-      thongBao: 'Đặt sân thành công!',
+      message: "Đặt sân thành công!",
       duLieu: ketQua,
     });
   } catch (loi) {
-    res.status(500).json({ thongBao: 'Lỗi khi lưu đơn đặt sân!', chiTiet: loi.message });
+    console.error("Lỗi tạo đơn đặt sân:", loi);
+    res.status(500).json({ message: "Lỗi khi lưu đơn đặt sân!", chiTiet: loi.message });
   }
 };
 

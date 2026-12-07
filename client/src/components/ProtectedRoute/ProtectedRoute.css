@@ -36,7 +36,7 @@
   }
 }
 
-/* Người dùng tắt hiệu ứng chuyển động: quay chậm lại thay vì quay nhanh */
+/* tat -> quay cham thay vi nhanh */
 @media (prefers-reduced-motion: reduce) {
   .protected-route__spinner {
     animation-duration: 3s;
