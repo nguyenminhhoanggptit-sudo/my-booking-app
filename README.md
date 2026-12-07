@@ -11,7 +11,7 @@ Quan ly ma nguon: Git va GitHub (chia nhanh theo tinh nang va gop ma qua Pull Re
 
 Phan cong nhiem vu chi tiet cua tung thanh vien
 
-1. Hoang
+1. Hoang(Ma SV-B25DCCC072)
 Nhanh Git phu trach: main, auth
 Vai tro: Xac thuc nguoi dung, phan quyen va kien truc he thong
 Nhiem vu cu the:
