@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const Court = require('../models/Court');
 
-// [GET] /api/courts
+
 exports.getAllCourts = async (req, res) => {
   try {
     const courts = await Court.find().sort({ createdAt: -1 });
@@ -11,7 +11,7 @@ exports.getAllCourts = async (req, res) => {
   }
 };
 
-// [GET] /api/courts/:id
+
 exports.getCourtById = async (req, res) => {
   try {
     const { id } = req.params;
@@ -28,7 +28,7 @@ exports.getCourtById = async (req, res) => {
   }
 };
 
-// [POST] /api/courts
+
 exports.createCourt = async (req, res) => {
   try {
     const { name, type, pricePerHour, status, description, imageUrl } = req.body;
@@ -63,7 +63,7 @@ exports.createCourt = async (req, res) => {
   }
 };
 
-// [PUT] /api/courts/:id
+
 exports.updateCourt = async (req, res) => {
   try {
     const { id } = req.params;
@@ -115,7 +115,7 @@ exports.updateCourt = async (req, res) => {
   }
 };
 
-// [DELETE] /api/courts/:id
+
 exports.deleteCourt = async (req, res) => {
   try {
     const { id } = req.params;
