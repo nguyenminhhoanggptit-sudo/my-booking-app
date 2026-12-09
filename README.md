@@ -28,8 +28,7 @@ Nhiem vu cu the:
 - Thiet ke cau truc du lieu Court trong co so du lieu bao gom ten san, loai san 5 nguoi, 7 nguoi, 11 nguoi, gia thue theo gio, mo ta va hinh anh.
 - Xay dung day du cac API Them san moi, Xem danh sach san, Sua thong tin san va Xoa san bong (courtController.js, courtRoutes.js).
 - Phat trien trang quan ly san danh cho Quan tri vien de cap nhat thong tin va bang gia thue san.
-- Xây dựng cơ chế chuyển đổi linh hoạt giữa chế độ nền Sáng (Light Mode) và Tối (Dark Mode) trên toàn bộ ứng dụng, lưu trạng thái giao diện người dùng
-
+- Xay dung co che chuyen doi linh hoat giua che do nen Sang (Light Mode) va Toi (Dark Mode) tren toan bo ung dung, luu trang thai giao dien nguoi dung
 3. Vu Duc Kien (Ma SV: B25DCCC120)
 Nhanh Git phu trach: feature/booking-flow
 Vai tro:Trang chu, luong dat san, gio dat san va ket noi co so du lieu MongoDB Atlas
