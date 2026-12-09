@@ -85,9 +85,9 @@ npm install
 
 Tao file .env trong thu muc server voi noi dung sau:
 PORT=5000
-MONGO_URI=<chuoi-ket-noi-mongodb-atlas-cua-nhom>
-JWT_SECRET=chuoi_bi_mat_jwt_2026
-
+MONGO_URI=mongodb+srv://vdkien151007_db_user:%40Vuduckien1510@cluster0.w3tcs0e.mongodb.net/booking_app?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://vdkien151007_db_user:%40Vuduckien1510@cluster0.w3tcs0e.mongodb.net/booking_app?retryWrites=true&w=majority
+JWT_SECRET=secret_key_ptit_2026
 Nap du lieu mau (bao gom 2 tai khoan, 8 san bong Viet Nam va don dat san mau) len MongoDB Atlas:
 node seedAll.js
 
